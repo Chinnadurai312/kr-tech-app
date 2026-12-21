@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/public-sans/wght.css";
+
+/* Design tokens. Change the brand here. */
+@theme {
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Public Sans Variable", system-ui, sans-serif;
+
+  --color-ink: #13202b;
+  --color-slate: #475663;
+  --color-line: #d5dedb;
+  --color-mist: #eef3f1;
+  --color-pine: #0b5d4e;
+  --color-pine-dark: #084439;
+  --color-marigold: #f2b134;
+  --color-marigold-dark: #e09c17;
+  --color-danger: #b3261e;
+
+  --radius-card: 0.5rem;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight text-balance; }
+  h1 { @apply text-4xl leading-[1.08] sm:text-5xl lg:text-6xl; }
+  h2 { @apply text-3xl leading-tight sm:text-4xl; }
+  h3 { @apply text-xl leading-snug; }
+  p { @apply text-pretty; }
+  :focus-visible { outline: 3px solid var(--color-marigold-dark); outline-offset: 2px; }
+  button, summary { cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .lead { @apply text-lg leading-relaxed text-slate sm:text-xl; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-md px-5 py-2.5 font-semibold transition-colors disabled:opacity-60; }
+  .btn-primary { @apply bg-marigold text-ink hover:bg-marigold-dark; }
+  .btn-dark { @apply bg-pine text-white hover:bg-pine-dark; }
+  .btn-line { @apply border border-current hover:bg-ink/5; }
+  .link { @apply font-semibold text-pine underline decoration-pine/30 underline-offset-4 hover:decoration-pine; }
+  .field { @apply mt-1.5 block w-full rounded-md border border-slate/60 bg-white px-3 py-2.5 text-base text-ink; }
+  .field[aria-invalid="true"] { @apply border-danger; }
+  .label { @apply block text-sm font-semibold; }
+  .error { @apply mt-1.5 text-sm font-medium text-danger; }
+  .badge { @apply inline-block rounded bg-mist px-2 py-0.5 text-sm font-medium text-ink; }
+
+  .prose { @apply max-w-prose text-lg leading-relaxed; }
+  .prose > * + * { margin-top: 1.1em; }
+  .prose h2 { @apply mt-12 text-2xl sm:text-3xl; }
+  .prose h3 { @apply mt-8; }
+  .prose ul { @apply list-disc space-y-2 pl-6; }
+  .prose ol { @apply list-decimal space-y-2 pl-6; }
+  .prose a { @apply font-semibold text-pine underline underline-offset-4; }
+  .prose blockquote { @apply border-l-4 border-marigold pl-5; }
+  .prose pre { @apply overflow-x-auto rounded-md bg-ink p-4 text-sm text-white; }
+  .prose img { @apply h-auto max-w-full rounded-card; }
+  .prose table { @apply block overflow-x-auto; }
+}
