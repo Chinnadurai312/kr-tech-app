@@ -19,9 +19,10 @@ import { Site } from '../core/site';
         <ul class="grid gap-x-10 sm:grid-cols-2">
           @for (s of group.services; track s.slug) {
             <li>
-              <a [routerLink]="['/services', s.slug]" class="group block rounded py-3">
-                <span class="text-lg font-semibold group-hover:text-pine group-hover:underline">{{ s.title }}</span>
-                @if (detailed()) { <span class="mt-1 block text-slate">{{ s.summary }}</span> }
+              <a [routerLink]="['/services', s.slug]" class="group flex gap-3 rounded py-3">
+                <svg viewBox="0 0 12 14" class="mt-1.5 size-3.5 shrink-0 fill-brand" aria-hidden="true"><path d="M0 0l12 7-12 7 4-7z" /></svg>
+                <span><span class="text-lg font-semibold group-hover:text-brand-dark group-hover:underline">{{ s.title }}</span>
+                @if (detailed()) { <span class="mt-1 block text-slate">{{ s.summary }}</span> }</span>
               </a>
             </li>
           }
@@ -44,7 +45,7 @@ export class ServiceDirectory {
           @for (s of site.settings().statistics; track s.label) {
             <div class="flex flex-col-reverse">
               <dt class="text-slate">{{ s.label }}</dt>
-              <dd class="font-display text-4xl font-semibold text-pine">{{ s.value }}</dd>
+              <dd class="font-display text-4xl font-semibold text-brand-dark">{{ s.value }}</dd>
             </div>
           }
         </dl>
@@ -63,13 +64,13 @@ export class StatStrip {
     <ul class="grid gap-8 md:grid-cols-2">
       @for (c of items(); track c.slug) {
         <li>
-          <a [routerLink]="['/work', c.slug]" class="group block h-full overflow-hidden rounded-card border border-line hover:border-pine">
+          <a [routerLink]="['/work', c.slug]" class="group block h-full overflow-hidden rounded-card border border-line hover:border-navy">
             @if (c.cover_image_url; as src) {
               <span class="relative block aspect-video bg-mist"><img [ngSrc]="src" fill alt="" class="object-cover" sizes="(min-width: 768px) 50vw, 100vw" /></span>
             }
             <span class="block p-6">
               @if (c.client_label) { <span class="text-sm text-slate">{{ c.client_label }}</span> }
-              <span class="mt-1 block font-display text-2xl font-semibold group-hover:text-pine">{{ c.title }}</span>
+              <span class="mt-1 block font-display text-2xl font-semibold group-hover:text-brand-dark">{{ c.title }}</span>
               <span class="mt-3 block text-slate">{{ c.summary }}</span>
             </span>
           </a>
@@ -90,7 +91,7 @@ export class CaseCards {
       @for (p of items(); track p.slug) {
         <li class="border-t-2 border-ink pt-5">
           <time [attr.datetime]="p.published_at" class="text-sm text-slate">{{ p.published_at | date: 'd MMMM y' : 'UTC' }}</time>
-          <h3 class="mt-2 text-2xl"><a [routerLink]="['/blog', p.slug]" class="rounded hover:text-pine hover:underline">{{ p.title }}</a></h3>
+          <h3 class="mt-2 text-2xl"><a [routerLink]="['/blog', p.slug]" class="rounded hover:text-brand-dark hover:underline">{{ p.title }}</a></h3>
           <p class="mt-3 text-slate">{{ p.excerpt }}</p>
         </li>
       }
@@ -109,7 +110,7 @@ export class PostList {
         <details class="group">
           <summary class="flex items-start justify-between gap-6 rounded py-5 text-lg font-semibold">
             {{ f.question }}
-            <span aria-hidden="true" class="text-2xl leading-none text-pine transition-transform group-open:rotate-45">+</span>
+            <span aria-hidden="true" class="text-2xl leading-none text-brand-dark transition-transform group-open:rotate-45">+</span>
           </summary>
           <p class="max-w-prose pb-6 text-slate">{{ f.answer }}</p>
         </details>
@@ -128,7 +129,7 @@ export class FaqList {
     <ol class="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
       @for (step of steps; track step.name; let i = $index) {
         <li class="flex gap-5">
-          <span class="font-display text-3xl font-semibold text-pine" aria-hidden="true">{{ i + 1 }}</span>
+          <span class="font-display text-3xl font-semibold text-brand-dark" aria-hidden="true">{{ i + 1 }}</span>
           <div>
             <h3>{{ step.name }}</h3>
             <p class="mt-1.5 text-slate">{{ step.text }}</p>

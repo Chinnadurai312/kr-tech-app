@@ -44,7 +44,7 @@ export function toText(field: Field, value: unknown): string {
               <legend class="label">{{ f.label }}</legend>
               <div class="mt-2 grid gap-2 sm:grid-cols-2">
                 @for (o of options()[f.key] ?? []; track o.value) {
-                  <label class="flex items-center gap-2"><input type="checkbox" class="size-5 accent-pine" [checked]="has(f.key, o.value)" (change)="toggle(f.key, o.value)" />{{ o.label }}</label>
+                  <label class="flex items-center gap-2"><input type="checkbox" class="size-5 accent-navy" [checked]="has(f.key, o.value)" (change)="toggle(f.key, o.value)" />{{ o.label }}</label>
                 }
               </div>
             </fieldset>

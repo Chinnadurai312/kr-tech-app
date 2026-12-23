@@ -38,7 +38,7 @@ export const seed = {
     {
       id: 1,
       company_name: "KR Tech Solutions",
-      tagline: "Software that gets your business to its next stage",
+      tagline: "Empowering your business with our IT solutions",
       description:
         "KR Tech Solutions designs, builds and looks after digital products for startups and growing businesses.",
       phone: "[Phone number]",

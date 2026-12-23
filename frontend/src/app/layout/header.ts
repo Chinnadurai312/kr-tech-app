@@ -31,8 +31,8 @@ const COMPANY = [
       <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
         <button type="button" class="nav-item" aria-controls="menu-services" [attr.aria-expanded]="open() === 'services'" (click)="toggle('services', $event)">Services <span aria-hidden="true">▾</span></button>
         <button type="button" class="nav-item" aria-controls="menu-industries" [attr.aria-expanded]="open() === 'industries'" (click)="toggle('industries', $event)">Industries <span aria-hidden="true">▾</span></button>
-        <a routerLink="/startup-solutions" routerLinkActive="text-pine" ariaCurrentWhenActive="page" class="nav-item">Startup Solutions</a>
-        <a routerLink="/work" routerLinkActive="text-pine" ariaCurrentWhenActive="page" class="nav-item">Work</a>
+        <a routerLink="/startup-solutions" routerLinkActive="text-brand-dark" ariaCurrentWhenActive="page" class="nav-item">Startup Solutions</a>
+        <a routerLink="/work" routerLinkActive="text-brand-dark" ariaCurrentWhenActive="page" class="nav-item">Work</a>
         <button type="button" class="nav-item" aria-controls="menu-company" [attr.aria-expanded]="open() === 'company'" (click)="toggle('company', $event)">Company <span aria-hidden="true">▾</span></button>
       </nav>
 
@@ -49,7 +49,7 @@ const COMPANY = [
             <p class="font-display text-lg font-semibold">{{ group.title }}</p>
             <ul class="mt-3 space-y-1">
               @for (s of group.services; track s.slug) {
-                <li><a [routerLink]="['/services', s.slug]" class="block rounded py-1.5 text-slate hover:text-pine hover:underline">{{ s.title }}</a></li>
+                <li><a [routerLink]="['/services', s.slug]" class="block rounded py-1.5 text-slate hover:text-brand-dark hover:underline">{{ s.title }}</a></li>
               }
             </ul>
           </div>
@@ -62,7 +62,7 @@ const COMPANY = [
         @for (i of site.industries(); track i.slug) {
           <li>
             <a [routerLink]="['/industries', i.slug]" class="group block rounded">
-              <span class="font-semibold group-hover:text-pine group-hover:underline">{{ i.title }}</span>
+              <span class="font-semibold group-hover:text-brand-dark group-hover:underline">{{ i.title }}</span>
               <span class="mt-1 block text-sm text-slate">{{ i.summary }}</span>
             </a>
           </li>
@@ -72,7 +72,7 @@ const COMPANY = [
     <div id="menu-company" [hidden]="open() !== 'company'" class="absolute inset-x-0 top-full border-b border-line bg-white shadow-lg">
       <ul class="wrap flex gap-10 py-8">
         @for (c of company; track c.path) {
-          <li><a [routerLink]="c.path" class="rounded font-semibold hover:text-pine hover:underline">{{ c.label }}</a></li>
+          <li><a [routerLink]="c.path" class="rounded font-semibold hover:text-brand-dark hover:underline">{{ c.label }}</a></li>
         }
       </ul>
     </div>

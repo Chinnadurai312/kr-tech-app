@@ -6,8 +6,9 @@ import { TrackConsultation } from '../core/analytics';
   selector: 'app-cta-band',
   imports: [RouterLink, TrackConsultation],
   template: `
-    <section class="bg-pine text-white">
-      <div class="wrap flex flex-col gap-8 py-14 lg:flex-row lg:items-center lg:justify-between">
+    <section class="relative overflow-hidden bg-navy text-white">
+      <div aria-hidden="true" class="absolute inset-y-0 right-0 hidden w-1/3 bg-indigo [clip-path:polygon(35%_0,100%_0,100%_100%,0_100%)] md:block"></div>
+      <div class="wrap relative flex flex-col gap-8 py-14 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2>{{ heading() }}</h2>
           <p class="mt-3 max-w-xl text-lg text-white/90">{{ text() }}</p>

@@ -12,7 +12,7 @@ import { PageIntro } from '../shared/page-intro';
     <ul class="wrap section grid gap-x-14 gap-y-12 md:grid-cols-2">
       @for (i of site.industries(); track i.slug) {
         <li class="border-t-2 border-ink pt-6">
-          <h2 class="text-2xl sm:text-3xl"><a [routerLink]="['/industries', i.slug]" class="rounded hover:text-pine hover:underline">{{ i.title }}</a></h2>
+          <h2 class="text-2xl sm:text-3xl"><a [routerLink]="['/industries', i.slug]" class="rounded hover:text-brand-dark hover:underline">{{ i.title }}</a></h2>
           <p class="mt-3 text-lg text-slate">{{ i.summary }}</p>
         </li>
       }

@@ -2,34 +2,23 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { VALUES } from '../content';
 import type { CaseStudy, Page, Post } from '../contracts';
-import { TrackConsultation } from '../core/analytics';
 import { dataOf, type Loaded } from '../core/load';
 import { Seo } from '../core/seo';
 import { Site } from '../core/site';
 import { CtaBand } from '../shared/cta-band';
 import { CaseCards, PostList, ServiceDirectory, StatStrip } from '../shared/sections';
-import { StagePath } from '../shared/stage-path';
+import { Hero } from '../shared/hero';
 
 @Component({
-  imports: [RouterLink, TrackConsultation, StagePath, ServiceDirectory, StatStrip, CaseCards, PostList, CtaBand],
+  imports: [RouterLink, Hero, ServiceDirectory, StatStrip, CaseCards, PostList, CtaBand],
   template: `
-    <section class="bg-pine text-white">
-      <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
-        <div>
-          <h1>{{ site.settings().tagline || 'Software for growing businesses' }}</h1>
-          <p class="mt-6 max-w-xl text-xl leading-relaxed text-white/90">We design, build and look after digital products, from a first version to a platform your customers rely on.</p>
-          <div class="mt-9 flex flex-wrap gap-4">
-            <a routerLink="/contact" track="home-hero" class="btn btn-primary">Free Consultation</a>
-            <a routerLink="/services" class="btn btn-line hover:bg-white/10">See what we do</a>
-          </div>
-        </div>
-        <app-stage-path class="mx-auto block w-full max-w-lg" />
-      </div>
-    </section>
+    <app-hero kicker="Empowering your business with our" accent="IT" title="Solutions" place="home-hero"
+      text="We design, build and look after digital products, from a first version to a platform your customers rely on."
+      [secondary]="{ path: '/services', label: 'See what we do' }" />
     <app-stat-strip />
 
     <section class="wrap section" aria-labelledby="services-title">
-      <h2 id="services-title" class="max-w-2xl">What we can take off your list</h2>
+      <h2 id="services-title"><span class="ribbon">Our services</span><span class="slash" aria-hidden="true"></span><span class="mt-6 block max-w-2xl">What we can take off your list</span></h2>
       <app-service-directory class="mt-10 block" />
     </section>
 
@@ -43,7 +32,7 @@ import { StagePath } from '../shared/stage-path';
           @for (i of site.industries(); track i.slug) {
             <li class="border-t border-ink/15">
               <a [routerLink]="['/industries', i.slug]" class="group grid gap-1 rounded py-5 sm:grid-cols-[1fr_1.4fr] sm:gap-6">
-                <span class="font-display text-xl font-semibold group-hover:text-pine group-hover:underline">{{ i.title }}</span>
+                <span class="font-display text-xl font-semibold group-hover:text-brand-dark group-hover:underline">{{ i.title }}</span>
                 <span class="text-slate">{{ i.summary }}</span>
               </a>
             </li>

@@ -12,7 +12,7 @@ import { CONTENT } from './fields';
         <a routerLink="/" class="rounded" aria-label="Open the website"><app-logo /></a>
         <nav aria-label="Admin" class="mt-6 flex flex-wrap gap-1 lg:flex-col">
           @for (l of links(); track l.path) {
-            <a [routerLink]="l.path" routerLinkActive="bg-pine text-white hover:bg-pine" ariaCurrentWhenActive="page" class="rounded px-3 py-2 font-medium hover:bg-mist">{{ l.label }}</a>
+            <a [routerLink]="l.path" routerLinkActive="bg-navy text-white hover:bg-navy" ariaCurrentWhenActive="page" class="rounded px-3 py-2 font-medium hover:bg-mist">{{ l.label }}</a>
           }
         </nav>
         <div class="mt-6 border-t border-line pt-4 text-sm">

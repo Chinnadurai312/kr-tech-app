@@ -8,7 +8,7 @@ import { Seo } from '../core/seo';
 import { ContactSection } from '../shared/contact-section';
 import { CtaBand } from '../shared/cta-band';
 import { CaseCards, FaqList, ModelRows, PostList, ProcessSteps, ServiceDirectory, StatStrip } from '../shared/sections';
-import { StagePath } from '../shared/stage-path';
+import { Hero } from '../shared/hero';
 
 interface Data {
   work: Page<CaseStudy>;
@@ -19,23 +19,13 @@ interface Data {
 
 @Component({
   imports: [
-    RouterLink, TrackConsultation, StagePath, StatStrip, ServiceDirectory, CaseCards, ProcessSteps,
+    RouterLink, TrackConsultation, Hero, StatStrip, ServiceDirectory, CaseCards, ProcessSteps,
     ModelRows, FaqList, PostList, CtaBand, ContactSection,
   ],
   template: `
-    <section class="bg-pine text-white">
-      <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
-        <div>
-          <h1>Build the product your startup needs next</h1>
-          <p class="mt-6 max-w-xl text-xl leading-relaxed text-white/90">Design, engineering and technical advice that match your stage, from the first test with users to a platform that carries real load.</p>
-          <div class="mt-9 flex flex-wrap gap-4">
-            <a routerLink="/contact" track="startup-hero" class="btn btn-primary">Free Consultation</a>
-            <a routerLink="/work" class="btn btn-line hover:bg-white/10">See Our Work</a>
-          </div>
-        </div>
-        <app-stage-path class="mx-auto block w-full max-w-lg" />
-      </div>
-    </section>
+    <app-hero kicker="Build the product your startup needs next" accent="Startup" title="IT Solutions" place="startup-hero"
+      text="Design, engineering and technical advice that match your stage, from the first test with users to a platform that carries real load."
+      [secondary]="{ path: '/work', label: 'See Our Work' }" />
 
     <section class="wrap section" aria-labelledby="intro-title">
       <div class="grid gap-6 lg:grid-cols-2 lg:gap-16">
@@ -50,12 +40,12 @@ interface Data {
     </section>
     <app-stat-strip />
 
-    <section class="bg-ink text-white" aria-labelledby="commit-title">
+    <section class="bg-navy text-white" aria-labelledby="commit-title">
       <div class="wrap section grid gap-10 lg:grid-cols-[1fr_1.8fr]">
         <h2 id="commit-title">What you can count on</h2>
         <ul class="grid gap-x-10 sm:grid-cols-2">
           @for (c of commitments; track c) {
-            <li class="flex gap-3 border-t border-white/20 py-4 text-lg"><span aria-hidden="true" class="text-marigold">✓</span>{{ c }}</li>
+            <li class="flex gap-3 border-t border-white/20 py-4 text-lg"><span aria-hidden="true" class="font-bold text-sky">✓</span>{{ c }}</li>
           }
         </ul>
       </div>
@@ -66,7 +56,7 @@ interface Data {
       <ol class="mt-12 grid gap-6 lg:grid-cols-3">
         @for (s of stages; track s.name; let i = $index) {
           <li class="flex flex-col rounded-card bg-mist p-7" [class.lg:mt-28]="i === 0" [class.lg:mt-14]="i === 1">
-            <h3 class="text-2xl text-pine">{{ s.name }}</h3>
+            <h3 class="text-2xl text-brand-dark">{{ s.name }}</h3>
             <p class="mt-1 text-lg font-semibold">{{ s.goal }}</p>
             <p class="mt-6 font-semibold">You usually need</p>
             <ul class="mt-2 list-disc space-y-1.5 pl-5 text-slate">
@@ -83,7 +73,7 @@ interface Data {
     <app-cta-band heading="Not sure which stage you are in?" text="Describe your product and your next deadline. We will tell you what we would do first." place="startup-stages" />
 
     <section class="wrap section" aria-labelledby="services-title">
-      <h2 id="services-title" class="max-w-2xl">Services for startups</h2>
+      <h2 id="services-title"><span class="ribbon">Our services</span><span class="slash" aria-hidden="true"></span><span class="mt-6 block max-w-2xl">Services for startups</span></h2>
       <app-service-directory class="mt-10 block" />
     </section>
 
@@ -102,7 +92,7 @@ interface Data {
           <h2 id="quotes-title">What clients say</h2>
           <div class="mt-10 grid gap-10 md:grid-cols-2">
             @for (t of d.testimonials.items; track t.id) {
-              <figure class="border-l-4 border-marigold pl-6">
+              <figure class="border-l-4 border-brand pl-6">
                 <blockquote class="text-xl leading-relaxed">{{ t.quote }}</blockquote>
                 <figcaption class="mt-4 text-slate"><span class="font-semibold text-ink">{{ t.author_name }}</span>@if (t.author_role) {, {{ t.author_role }}}@if (t.company) {, {{ t.company }}}</figcaption>
               </figure>

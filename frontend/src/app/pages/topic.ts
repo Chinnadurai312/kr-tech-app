@@ -23,7 +23,7 @@ import { Fallback } from './not-found';
               <h2 class="text-xl sm:text-xl">At a glance</h2>
               <ul class="mt-4 space-y-3">
                 @for (h of d.item.highlights; track h) {
-                  <li class="flex gap-3"><span aria-hidden="true" class="font-bold text-pine">✓</span>{{ h }}</li>
+                  <li class="flex gap-3"><span aria-hidden="true" class="font-bold text-brand-dark">✓</span>{{ h }}</li>
                 }
               </ul>
             </div>

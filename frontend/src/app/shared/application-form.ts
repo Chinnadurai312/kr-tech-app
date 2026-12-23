@@ -13,7 +13,7 @@ import { Turnstile } from './turnstile';
   imports: [ReactiveFormsModule, RouterLink, Turnstile],
   template: `
     @if (state.status() === 'sent') {
-      <div data-success tabindex="-1" role="status" class="rounded-card border-2 border-pine bg-mist p-8">
+      <div data-success tabindex="-1" role="status" class="rounded-card border-2 border-navy bg-mist p-8">
         <h3 class="text-2xl">Your application is in.</h3>
         <p class="mt-3">Thank you. We will review it and reply by email.</p>
       </div>
@@ -42,7 +42,7 @@ import { Turnstile } from './turnstile';
           </div>
           <div>
             <div class="flex items-start gap-3">
-              <input id="apply-consent" type="checkbox" formControlName="consent" class="mt-0.5 size-6 shrink-0 accent-pine"
+              <input id="apply-consent" type="checkbox" formControlName="consent" class="mt-0.5 size-6 shrink-0 accent-navy"
                 [attr.aria-invalid]="!!state.errors()['consent']" [attr.aria-describedby]="state.errors()['consent'] ? 'apply-consent-error' : null" />
               <label for="apply-consent">I agree that KR Tech Solutions may store these details to consider my application, as the <a routerLink="/privacy" class="link">privacy policy</a> describes.</label>
             </div>

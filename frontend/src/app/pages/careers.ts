@@ -19,7 +19,7 @@ import { Fallback } from './not-found';
             @for (j of d.items; track j.slug) {
               <li class="grid gap-2 border-t border-line py-7 md:grid-cols-[1.4fr_1fr]">
                 <div>
-                  <h3 class="text-2xl"><a [routerLink]="['/careers', j.slug]" class="rounded hover:text-pine hover:underline">{{ j.title }}</a></h3>
+                  <h3 class="text-2xl"><a [routerLink]="['/careers', j.slug]" class="rounded hover:text-brand-dark hover:underline">{{ j.title }}</a></h3>
                   <p class="mt-2 text-slate">{{ j.summary }}</p>
                 </div>
                 <p class="md:text-right">{{ j.location }}<br />{{ j.employment_type }}</p>

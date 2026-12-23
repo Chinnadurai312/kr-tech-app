@@ -6,7 +6,7 @@ import { Router, RouterOutlet } from '@angular/router';
   imports: [RouterOutlet],
   template: `
     @if (loading()) {
-      <div class="fixed inset-x-0 top-0 z-50 h-1 bg-marigold motion-safe:animate-pulse" role="status">
+      <div class="fixed inset-x-0 top-0 z-50 h-1 bg-brand motion-safe:animate-pulse" role="status">
         <span class="sr-only">Loading page</span>
       </div>
     }

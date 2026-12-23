@@ -2,15 +2,16 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Site } from '../core/site';
 import { ContactDetails } from '../shared/contact-details';
+import { Logo } from './logo';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, ContactDetails],
+  imports: [RouterLink, ContactDetails, Logo],
   template: `
-    <footer class="bg-ink text-white">
+    <footer class="bg-navy-dark text-white">
       <div class="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_2fr_1fr_1fr]">
         <div>
-          <p class="font-display text-2xl font-semibold">{{ site.settings().company_name }}</p>
+          <app-logo [inverse]="true" />
           <p class="mt-3 max-w-xs text-white/80">{{ site.settings().description }}</p>
           <app-contact-details class="mt-6 block" />
         </div>
