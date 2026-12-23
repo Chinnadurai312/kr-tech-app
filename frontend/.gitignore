@@ -46,3 +46,7 @@ Thumbs.db
 .env
 test-results/
 playwright-report/
+
+# Cloudflare
+.wrangler/
+.dev.vars

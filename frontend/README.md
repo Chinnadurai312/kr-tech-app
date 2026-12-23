@@ -1,6 +1,6 @@
 # KR Tech Solutions: website
 
-Angular 22 with server rendering. Contains every public page and the admin area. It needs the API from the `kr-tech-backend` repository.
+Angular 22, deployed as a static site on Cloudflare Workers. Contains every public page and the admin area. It needs the API from the `kr-tech-backend` repository.
 
 Clone both side by side, using these folder names:
 
@@ -27,13 +27,22 @@ Open http://localhost:4200. The admin area is at `/admin`.
 | `npm run check:contracts` | Confirms the validation rules match `../backend` |
 | `npm run sync:contracts` | Copies the validation rules from `../backend` |
 | `npm run e2e` | Browser tests. Build both apps and run `npx playwright install chromium` first |
-| `npm run serve` | Runs the production build on port 4000 |
+| `npm run serve` | Runs the production build locally with Wrangler (after `npm run build`) |
+| `npm run deploy` | Builds and deploys to Cloudflare |
 
 CI runs only the first row, because the others need the backend.
 
 ## Deploy
 
-Run `npm run build`, then `npm run serve`. Set the variables in `.env.example`, including `API_URL`, `SITE_URL`, `NG_ALLOWED_HOSTS` and `TRUST_PROXY`.
+The site deploys to the `kr-tech-app` Worker on Cloudflare (`wrangler.jsonc`). Pages are static files. The small Worker in `worker/index.ts` only forwards `/api/*` and `/sitemap.xml` to the backend and serves `robots.txt`.
+
+Cloudflare Workers Builds settings (Settings → Builds):
+
+- Root directory: `frontend`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Set `API_URL` (the backend address) under Settings → Variables and Secrets. Until it is set, API calls return 503 and the site shows without menus or content from the backend.
 
 ## Before launch
 
